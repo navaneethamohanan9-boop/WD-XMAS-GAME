@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
+    <title>Christmas Quest</title>
+  </head>
+  <body>
+    <main>
+      <!-- #game-intro is initially shown on the game start screen -->
+      <div id="game-intro">
+        <img src="./images/Game-logo.png" alt="" class="logo-img" />
+        <br />
+        <button id="start-button">START NOW</button>
+        <p>Play, explore and save Christmas!</p>
+       <img src="./images/christmas-quest-arrow-keys.gif" alt="" class="arrows-img" />
+          <h2> How to play </h2>
+          <p>⛄ Avoid obstacles.</p>
+          <p>❤️ Keep your lives and survive.</p>
+          <p>🎅 Complete levels to save Christmas!</p>
+      </div>
+
+       <div id="game-container">
+        <div>
+          <p>Score: <span id="score">0</span></p>
+          <p>Lives: <span id="lives">3</span></p>
+        </div>
+        <!-- #game-screen is initially hidden using CSS style display: none  -->
+        <div id="game-screen"></div>
+      </div>
+
+       <!-- #game-end is initially hidden using CSS style display: none  -->
+      <div id="Game over">
+        <img src="./images/logo.png" alt="" class="logo-img" />
+        <h1>Game Over</h1>
+        <p>you scored : 16
+        too bad , better luck next time </p>
+        <br />
+        <button id="restart-button">Try again!</button>
+      </div>
+    </main>
+
+ <script type="text/javascript" src="js/game.js"></script>
+  <script type="text/javascript" src="js/script.js"></script>
+  <script type="text/javascript" src="js/santa.js"></script>
+  <script type="text/javascript" src="js/obstacle.js"></script>
+  </body>
+</html>
