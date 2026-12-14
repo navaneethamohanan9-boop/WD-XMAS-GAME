@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap');
+body {
+  padding: 0;
+  text-align: center;
+}
+
+#game-intro {
+  color: #fff;
+  font-family:'Pixelify Sans', sans-serif;
+  background-image: url(../images/bg_img.gif);
+  margin: 0;
+  background-position: center;
+  background-size: contain;
+  background-attachment: fixed;
+  min-height: 100vh;
+  text-align: center;
+  font-size: larger;
+  padding: 20px 0px;
+}
+
+#game-container {
+  display: flex;
+  width: 100vw;
+  padding: 20px 0px;
+  justify-content: center;
+}
+
+#game-screen {
+  display: none;
+  align-content: center;
+  padding: 20px 0px;
+  overflow: hidden;
+  position: relative;
+  background-image: url(../images/background-scroll.gif);
+  background-size: cover;
+  }
+
+@keyframes slide {
+  0% {
+    background-position: 0 -1000px;
+  }
+  95% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 50px;
+  }
+}
+
+#game-end {
+  display: none;
+}
+
+.game-intro p {
+   color: #fff;
+  font-size: 18px;
+  font-family: "Verdana";
+  
+}
+
+.logo-img {
+  width: 350px;
+}
+
+.arrows-img {
+  width: 150px;
+}
+
+body button {
+   
+  font-size: 30px;
+  font-family:'Pixelify Sans', sans-serif;
+  background-color: #14213D;
+  color: #fff;
+  padding: 20px 40px;
+  border: 0;
+  box-shadow: 0;
+  border-radius: 5px;
+  margin-bottom: -15px;
+}
