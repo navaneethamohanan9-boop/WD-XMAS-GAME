@@ -2,28 +2,20 @@ window.onload = function () {
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
 
-  const gameContainer = document.getElementById("game-container");
-  const gameOver = document.getElementById("Game-over");
+  let game;
 
-  gameContainer.style.display = "none";
-  gameOver.style.display = "none";
-
-
-  startButton.addEventListener("click", function () {
-     gameContainer.style.display = "block";
-     gameOver.style.display = "none";
-    startGame();
-  });
+  startButton.addEventListener("click", startGame);
+  restartButton.addEventListener("click", startGame);
 
 
   function startGame() {
-    console.log("start game");
     game = new Game()
     game.start()
   }
 
 
   function handleKeyDown(event) {
+    if (!game || game.gameIsOver) return;
 
     if (event.key === 'ArrowLeft') {
       game.santa.directionX = -10
@@ -41,6 +33,7 @@ window.onload = function () {
   }
 
   function handleKeyUp(event) {
+    if (!game || game.gameIsOver) return;
     if (event.key === 'ArrowLeft') {
       game.santa.directionX = 0
     }

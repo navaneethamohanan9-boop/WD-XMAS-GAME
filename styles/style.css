@@ -47,7 +47,7 @@ main{
   position: relative;
   background-image: url(../images/background-scroll.gif);
   background-size: cover;
-  min-height: 100vh;
+  /* min-height: 100vh; */
   
   }
 
@@ -63,9 +63,10 @@ main{
   }
 }
 
-/* #Game-over {
+#game-container,
+#Game-over {
   display: none;
-} */
+}
 
 .game-intro p {
    color: #fff;

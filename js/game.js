@@ -4,9 +4,13 @@
 class Game {
     constructor(){
         this.startScreen = document.getElementById('game-intro')
+        this.gameContainer = document.getElementById('game-container')
         this.gameScreen = document.getElementById('game-screen')
-        this.gameEndScreen = document.getElementById('game-end')
-        this.santa = new santa(
+        this.gameEndScreen = document.getElementById('Game-over')
+        this.scoreDisplay = document.getElementById('score')
+        this.livesDisplay = document.getElementById('lives')
+        this.finalScoreDisplay = document.getElementById('final-score')
+        this.santa = new Santa(
             this.gameScreen,
             200,
             450,
@@ -16,7 +20,7 @@ class Game {
         )
         this.height = 1000
         this.width = 1000
-        this.obstables = []
+        this.obstacles = []
         this.score = 0
         this.lives = 3
         this.gameIsOver = false
@@ -30,6 +34,10 @@ class Game {
         this.gameScreen.style.width = `${this.width}px`;
         this.startScreen.style.display = 'none'; 
         this.gameScreen.style.display = `block`
+        this.gameEndScreen.style.display = 'none'
+        this.gameContainer.style.display = 'block'
+        this.scoreDisplay.textContent = this.score
+        this.livesDisplay.textContent = this.lives
 
         this.gameIntervalId = setInterval(() => {
             this.gameLoop()
@@ -45,26 +53,27 @@ class Game {
 
     update(){
         this.santa.move();
-            // Check for collision and if an obstacle is still on the screen
         // Check for collision and if an obstacle is still on the screen
         for (let i = 0; i < this.obstacles.length; i++) {
             const obstacle = this.obstacles[i];
             obstacle.move();
 
-            // If the player's car collides with an obstacle
-            if (this.player.didCollide(obstacle)) {
+            // If Santa collides with an obstacle
+            if (this.santa.didCollide(obstacle)) {
                 // Remove the obstacle element from the DOM
                 obstacle.element.remove();
                 // Remove obstacle object from the array
                 this.obstacles.splice(i, 1);
                 // Reduce player's lives by 1
                 this.lives--;
+                this.livesDisplay.textContent = this.lives;
                 // Update the counter variable to account for the removed obstacle
                 i--;
             } // If the obstacle is off the screen (at the bottom)
             else if (obstacle.top > this.height) {
                 // Increase the score by 1
                 this.score++;
+                this.scoreDisplay.textContent = this.score;
                 // Remove the obstacle from the DOM
                 obstacle.element.remove();
                 // Remove obstacle object from the array
@@ -77,22 +86,26 @@ class Game {
         // If the lives are 0, end the game
         if (this.lives === 0) {
             this.endGame();
+            return;
         }
 
         // Create a new obstacle based on a random probability
         // when there is no other obstacles on the screen
-        if (Math.random() > 0.98 && this.obstacles.length < 1) {
+        if (Math.random() > 0.98 && this.obstacles.length <21) {
             this.obstacles.push(new Obstacle(this.gameScreen));
         }
     }
 
     endGame() {
-        this.player.element.remove()
+        this.santa.element.remove()
         this.obstacles.forEach(obstacle => {
             obstacle.element.remove()
         })
+        this.obstacles = []
         this.gameIsOver = true
         this.gameScreen.style.display = 'none'
+        this.gameContainer.style.display = 'none'
+        this.finalScoreDisplay.textContent = this.score
         this.gameEndScreen.style.display = 'block'
     }
 
