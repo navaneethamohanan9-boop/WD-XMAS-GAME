@@ -1,13 +1,24 @@
 class Obstacle {
   constructor(gameScreen) {
     this.gameScreen = gameScreen;
-    this.left = Math.floor(Math.random() * 300 + 70);
+    this.left = Math.floor(Math.random() * 800 + 70);
     this.top = 0;
     this.width = 100;
-    this.height = 150;
+    this.height = 100;
     this.element = document.createElement("img");
 
-    this.element.src = "./images/christmas-quest-santa-run.gif";
+    // this.element.src = "./images/obstacle-cupcake.gif";
+    const obstacleImg = ["./images/obstacle-cupcake.gif", "./images/obstacle-gift-box.gif", "./images/obstacle-stocking.gif"]
+    this.element.src = obstacleImg
+
+
+      for (let i = 0; i < obstacleImg.length; i++){
+        let randomIndex = Math.floor(Math.random()*obstacleImg.length)
+        this.element.src = obstacleImg[randomIndex]
+      }
+    
+
+
     this.element.style.position = "absolute";
     this.element.style.width = `${this.width}px`;
     this.element.style.height = `${this.height}px`;
