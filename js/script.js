@@ -26,18 +26,36 @@ window.onload = function () {
   function handleKeyDown(event) {
 
     if (event.key === 'ArrowLeft') {
-      game.santa.directionX = -1
+      game.santa.directionX = -10
     }
     else if (event.key === 'ArrowRight') {
-      game.santa.directionX = 1
+      game.santa.directionX = 10
     }
     else if (event.key === 'ArrowUp') {
-      game.santa.directionY = -1
+      game.santa.directionY = -10
     }
     else if (event.key === 'ArrowDown') {
-      game.santa.directionY = 1
+      game.santa.directionY = 10
 
     }
   }
+
+  function handleKeyUp(event) {
+    if (event.key === 'ArrowLeft') {
+      game.santa.directionX = 0
+    }
+    else if (event.key === 'ArrowRight') {
+      game.santa.directionX = 0
+    }
+    else if (event.key === 'ArrowUp') {
+      game.santa.directionY = 0
+    }
+    else if (event.key === 'ArrowDown') {
+      game.santa.directionY = 0
+
+    }
+
+  }
   window.addEventListener('keydown', (e) => handleKeyDown(e))
+  window.addEventListener('keyup', (e) => handleKeyUp(e))
 };

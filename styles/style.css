@@ -42,11 +42,13 @@ main{
 #game-screen {
   display: none;
   align-content: center;
-  padding: 20px 0px;
+
   overflow: hidden;
   position: relative;
   background-image: url(../images/background-scroll.gif);
   background-size: cover;
+  min-height: 100vh;
+  
   }
 
 @keyframes slide {
@@ -91,5 +93,6 @@ body button {
   box-shadow: 0;
   border-radius: 5px;
   margin-bottom: -15px;
+  
 }
 
