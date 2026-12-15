@@ -1,7 +1,7 @@
 
 
 
-class Player {
+class santa {
     constructor(gameScreen, left, top, width, height, imageSource) {
 
         this.gameScreen = gameScreen
@@ -52,13 +52,13 @@ class Player {
     }
 
     didCollide(obstacle) {
-        const playerRect = this.element.getBoundingClientRect()
+        const santaRect = this.element.getBoundingClientRect()
         const obstacleRect = this.element.getBoundingClientRect()
         if (
-            playerRect.left < obstacleRect.right &&
-            playerRect.right > obstacleRect.left &&
-            playerRect.top < obstacleRect.bottom &&
-            playerRect.bottom > obstacleRect.top
+            santaRect.left < obstacleRect.right &&
+            santaRect.right > obstacleRect.left &&
+            santaRect.top < obstacleRect.bottom &&
+            santaRect.bottom > obstacleRect.top
         ) {
             return true;
         } else {
