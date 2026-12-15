@@ -24,16 +24,18 @@
       </div>
 
        <div id="game-container">
-        <div>
-          <p>Score: <span id="score">0</span></p>
-          <p>Lives: <span id="lives">3</span></p>
+        <div class="container-block">
+            <div class="display-items">
+            <p>Score: <span id="score">0</span></p>
+            <p>Lives: <span id="lives">3</span></p>
+            </div>
+            <!-- #game-screen is initially hidden using CSS style display: none  -->
+            <div id="game-screen"></div>
         </div>
-        <!-- #game-screen is initially hidden using CSS style display: none  -->
-        <div id="game-screen"></div>
       </div>
 
        <!-- #game-end is initially hidden using CSS style display: none  -->
-      <div id="Game over">
+      <div id="Game-over">
         <img src="./images/logo.png" alt="" class="logo-img" />
         <h1>Game Over</h1>
         <p>you scored : 16

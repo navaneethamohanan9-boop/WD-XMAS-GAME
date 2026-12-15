@@ -12,7 +12,7 @@ class Game {
             450,
             100,
             150,
-            '../images/christmas-quest-santa-run.gif'
+            './images/christmas-quest-santa-run.gif'
         )
         this.height = 600
         this.width = 500
@@ -28,7 +28,7 @@ class Game {
     start (){
         this.gameScreen.style.height = `${this.height}px`;
         this.gameScreen.style.width = `${this.width}px`;
-        this.startScreen.style.display = 'none';
+        this.startScreen.style.display = 'none'; 
         this.gameScreen.style.display = `block`
 
         this.gameIntervalId = setInterval(() => {

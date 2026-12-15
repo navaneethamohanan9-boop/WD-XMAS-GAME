@@ -2,6 +2,11 @@
 body {
   padding: 0;
   text-align: center;
+  margin: 0;
+}
+main{
+  width: 1200px;
+  margin: 0 auto;
 }
 
 #game-intro {
@@ -10,20 +15,29 @@ body {
   background-image: url(../images/bg_img.gif);
   margin: 0;
   background-position: center;
-  background-size: contain;
-  background-attachment: fixed;
+  background-size: cover;
   min-height: 100vh;
   text-align: center;
   font-size: larger;
-  padding: 20px 0px;
 }
 
-#game-container {
-  display: flex;
-  width: 100vw;
-  padding: 20px 0px;
-  justify-content: center;
+.container-block {
+      display: flex;
+    height: 100vh;
+    justify-content: center;
+
 }
+.display-items{
+    position: absolute;
+    display: flex;
+    width: 500px;
+    height: 98px;
+    top: 0;
+    z-index: 9;
+    color: white;
+    font-size: 22px;
+    justify-content: space-between; 
+} 
 
 #game-screen {
   display: none;
@@ -47,9 +61,9 @@ body {
   }
 }
 
-#game-end {
+/* #Game-over {
   display: none;
-}
+} */
 
 .game-intro p {
    color: #fff;
@@ -78,3 +92,4 @@ body button {
   border-radius: 5px;
   margin-bottom: -15px;
 }
+

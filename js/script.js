@@ -2,8 +2,16 @@ window.onload = function () {
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
 
+  const gameContainer = document.getElementById("game-container");
+  const gameOver = document.getElementById("Game-over");
+
+  gameContainer.style.display = "none";
+  gameOver.style.display = "none";
+
 
   startButton.addEventListener("click", function () {
+     gameContainer.style.display = "block";
+     gameOver.style.display = "none";
     startGame();
   });
 
