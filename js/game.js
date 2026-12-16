@@ -26,6 +26,8 @@ class Game {
         this.gameIsOver = false
         this.gameIntervalId
         this.gameLoopFrequency = Math.round(1000/60)
+        this.score = 0;
+        this.scoreIntervalId = null;
     }
 
 
@@ -42,7 +44,13 @@ class Game {
         this.gameIntervalId = setInterval(() => {
             this.gameLoop()
         }, this.gameLoopFrequency)
+        //repeatedly executes the function for score 
+        this.scoreIntervalId=setInterval(()=>{
+            this.score++;
+            this.scoreDisplay.textContent=this.score;
+        },1000);// represents 1sec
     
+        
     }
     gameLoop () {
         this.update()
@@ -67,6 +75,10 @@ class Game {
                 // Reduce player's lives by 1
                 this.lives--;
                 this.livesDisplay.textContent = this.lives;
+                if(this.lives<=0){
+                    this.endGame();
+                    return;
+                }
                 // Update the counter variable to account for the removed obstacle
                 i--;
             } // If the obstacle is off the screen (at the bottom)
@@ -89,14 +101,17 @@ class Game {
             return;
         }
 
-        // Create a new obstacle based on a random probability
+        // Create a new obstacle based on a random probability  
         // when there is no other obstacles on the screen
         if (Math.random() > 0.98 && this.obstacles.length <21) {
+            
             this.obstacles.push(new Obstacle(this.gameScreen));
         }
     }
 
     endGame() {
+        //stops the code from increasing after game over 
+        clearInterval(this.scoreIntervalId); 
         this.santa.element.remove()
         this.obstacles.forEach(obstacle => {
             obstacle.element.remove()

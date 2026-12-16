@@ -30,7 +30,7 @@ main{
 .display-items{
     position: absolute;
     display: flex;
-    width: 500px;
+    width: 1000px;
     height: 98px;
     top: 0;
     z-index: 9;
@@ -38,6 +38,14 @@ main{
     font-size: 22px;
     justify-content: space-between; 
 } 
+
+
+.display-items p {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+    font-family: "Pixelify Sans", sans-serif;
+}
 
 #game-screen {
   display: none;

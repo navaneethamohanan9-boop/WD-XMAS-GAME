@@ -9,7 +9,7 @@ class Obstacle {
 
     // this.element.src = "./images/obstacle-cupcake.gif";
     const obstacleImg = ["./images/obstacle-cupcake.gif", "./images/obstacle-gift-box.gif", "./images/obstacle-stocking.gif"]
-    this.element.src = obstacleImg
+    //this.element.src = obstacleImg
 
 
       for (let i = 0; i < obstacleImg.length; i++){
