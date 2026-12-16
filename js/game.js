@@ -28,6 +28,9 @@ class Game {
         this.gameLoopFrequency = Math.round(1000/60)
         this.score = 0;
         this.scoreIntervalId = null;
+        this.maxObstacles = 1;
+        this.secondsPlayed =0
+        this.spawnObstacles = 1
     }
 
 
@@ -46,11 +49,27 @@ class Game {
         }, this.gameLoopFrequency)
         //repeatedly executes the function for score 
         this.scoreIntervalId=setInterval(()=>{
+            this.secondsPlayed++
             this.score++;
             this.scoreDisplay.textContent=this.score;
-        },1000);// represents 1sec
+            if (this.secondsPlayed % 10 ===0 && this.maxObstacles < 50){ 
+              //  this.maxObstacles += 4
+               
+             this.maxObstacles=Math.min(this.maxObstacles + 1, 60)
+              this.spawnObstacles +=1
+        //     }
+
+        // },1000);// represents 1sec
+            // if (this.maxObstacles > 50){
+            //     this.maxObstacles=50
+            //  }
+            }
+    },1000);
     
-        
+       
+
+
+
     }
     gameLoop () {
         this.update()
@@ -103,10 +122,20 @@ class Game {
 
         // Create a new obstacle based on a random probability  
         // when there is no other obstacles on the screen
-        if (Math.random() > 0.98 && this.obstacles.length <21) {
+
+
+        // if (Math.random() > 0.98 && this.obstacles.length <21) {
             
+        //     this.obstacles.push(new Obstacle(this.gameScreen));
+        // }
+
+        let randomNumber = Math.random() * 100
+           if (randomNumber < this.spawnObstacles &&
+            this.obstacles.length < this.maxObstacles) {
             this.obstacles.push(new Obstacle(this.gameScreen));
-        }
+            }
+        
+           
     }
 
     endGame() {

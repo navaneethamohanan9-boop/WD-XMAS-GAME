@@ -26,8 +26,12 @@ class Santa {
         this.left += this.directionX;
         this.top += this.directionY;
 
-        if (this.left <= 10) {
-            this.left = 10;
+        if (this.left < 80) {
+            this.left = 80;
+
+        }
+        if (this.left > 800) {
+            this.left = 800;  
         }
         if (this.top < 10) {
             this.top = 10;
