@@ -7,16 +7,33 @@ class Obstacle {
     this.height = 100;
     this.element = document.createElement("img");
 
-    // this.element.src = "./images/obstacle-cupcake.gif";
-    const obstacleImg = ["./images/obstacle-cupcake.gif", "./images/obstacle-gift-box.gif", "./images/obstacle-stocking.gif"]
-    //this.element.src = obstacleImg
+    const obstacleImgs = [{
+        src: './images/obstacle-cupcake.gif',
+        box: [22, 4, 70, 90]
+      },
+      {
+        src: './images/obstacle-gift-box.gif',
+        box: [22, 4, 70, 90]
+      },
+      {
+        src: './images/obstacle-stocking.gif',
+        box: [22, 4, 70, 90]
+      },
+            {
+        src: './images/obstacle-candy-cane.gif',
+        box: [22, 4, 70, 90]
+      },
+      {
+        src: './images/obstacle-gingerbread.gif',
+        box: [22, 4, 70, 90]
+      },
+    ]
 
+    const pickedImage = obstacleImgs[Math.floor(Math.random() * obstacleImgs.length)]
 
-      for (let i = 0; i < obstacleImg.length; i++){
-        let randomIndex = Math.floor(Math.random()*obstacleImg.length)
-        this.element.src = obstacleImg[randomIndex]
-      }
-    
+    this.element.src = pickedImage.src
+    this.box = pickedImage.box
+
 
 
     this.element.style.position = "absolute";
@@ -39,5 +56,14 @@ class Obstacle {
     this.top += 3;
     // Update the obstacle's position on the screen
     this.updatePosition();
+  }
+  getHitBox() {
+    const [left, top, right, bottom] = this.box
+    return {
+      left: this.left + this.width * (left / 96),
+      right: this.left + this.width * (right / 96),
+      top: this.top + this.height * (top / 96),
+      bottom: this.top + this.height * (bottom / 96)
+    }
   }
 }

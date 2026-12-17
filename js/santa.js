@@ -1,9 +1,5 @@
-
-
-
 class Santa {
     constructor(gameScreen, left, top, width, height, imageSource) {
-
         this.gameScreen = gameScreen
         this.left = left
         this.top = top
@@ -31,7 +27,7 @@ class Santa {
 
         }
         if (this.left > 800) {
-            this.left = 800;  
+            this.left = 800;
         }
         if (this.top < 10) {
             this.top = 10;
@@ -55,19 +51,27 @@ class Santa {
         this.element.style.top = `${this.top}px`
     }
 
+    getHitBox() {
+        return {
+            left: this.left + this.width * (8 / 96),
+            right: this.left + this.width * (80 / 96),
+            top: this.top + this.height * (12 / 128),
+            bottom: this.top + this.height * (116 / 128)
+        }
+    }
+
     didCollide(obstacle) {
-        const santaRect = this.element.getBoundingClientRect()
-        const obstacleRect = obstacle.element.getBoundingClientRect()
+        const santaBox = this.getHitBox()
+        const obstacleBox = obstacle.getHitBox()
         if (
-            santaRect.left < obstacleRect.right &&
-            santaRect.right > obstacleRect.left &&
-            santaRect.top < obstacleRect.bottom &&
-            santaRect.bottom > obstacleRect.top
+            santaBox.left < obstacleBox.right &&
+            santaBox.right > obstacleBox.left &&
+            santaBox.top < obstacleBox.bottom &&
+            santaBox.bottom > obstacleBox.top
         ) {
             return true;
         } else {
             return false;
         }
     }
-
-}
+    }

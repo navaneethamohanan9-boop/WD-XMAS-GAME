@@ -31,42 +31,40 @@ class Game {
         this.maxObstacles = 1;
         this.secondsPlayed =0
         this.spawnObstacles = 1
+        this.hitSound = new Audio("./sound/hit-splat.wav");
     }
 
 
     start (){
+        
         this.gameScreen.style.height = `${this.height}px`;
         this.gameScreen.style.width = `${this.width}px`;
-        this.startScreen.style.display = 'none'; 
+        this.startScreen.style.display = 'none';
         this.gameScreen.style.display = `block`
         this.gameEndScreen.style.display = 'none'
         this.gameContainer.style.display = 'block'
         this.scoreDisplay.textContent = this.score
         this.livesDisplay.textContent = this.lives
+        document.body.style.overflow = "hidden"
 
         this.gameIntervalId = setInterval(() => {
             this.gameLoop()
         }, this.gameLoopFrequency)
-        //repeatedly executes the function for score 
+        //repeatedly executes the function for score
         this.scoreIntervalId=setInterval(()=>{
             this.secondsPlayed++
             this.score++;
             this.scoreDisplay.textContent=this.score;
-            if (this.secondsPlayed % 10 ===0 && this.maxObstacles < 50){ 
+            if (this.secondsPlayed % 5 ===0 && this.maxObstacles < 50){
               //  this.maxObstacles += 4
-               
-             this.maxObstacles=Math.min(this.maxObstacles + 1, 60)
-              this.spawnObstacles +=1
-        //     }
 
-        // },1000);// represents 1sec
-            // if (this.maxObstacles > 50){
-            //     this.maxObstacles=50
-            //  }
+             this.maxObstacles=Math.min(this.maxObstacles + 4, 60)
+              this.spawnObstacles +=2
+
             }
     },1000);
-    
-       
+
+
 
 
 
@@ -75,7 +73,7 @@ class Game {
         this.update()
         if (this.gameIsOver){
             clearInterval(this.gameIntervalId);
-        }   
+        }
     }
 
     update(){
@@ -94,6 +92,7 @@ class Game {
                 // Reduce player's lives by 1
                 this.lives--;
                 this.livesDisplay.textContent = this.lives;
+                this.hitSound.play()
                 if(this.lives<=0){
                     this.endGame();
                     return;
@@ -120,12 +119,12 @@ class Game {
             return;
         }
 
-        // Create a new obstacle based on a random probability  
+        // Create a new obstacle based on a random probability
         // when there is no other obstacles on the screen
 
 
         // if (Math.random() > 0.98 && this.obstacles.length <21) {
-            
+
         //     this.obstacles.push(new Obstacle(this.gameScreen));
         // }
 
@@ -134,13 +133,13 @@ class Game {
             this.obstacles.length < this.maxObstacles) {
             this.obstacles.push(new Obstacle(this.gameScreen));
             }
-        
-           
+
+
     }
 
     endGame() {
-        //stops the code from increasing after game over 
-        clearInterval(this.scoreIntervalId); 
+        //stops the code from increasing after game over
+        clearInterval(this.scoreIntervalId);
         this.santa.element.remove()
         this.obstacles.forEach(obstacle => {
             obstacle.element.remove()
@@ -156,5 +155,3 @@ class Game {
 
 
 }
-
-

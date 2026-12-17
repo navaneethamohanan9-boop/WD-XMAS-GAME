@@ -1,53 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="stylesheet" href="./styles/style.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
-    <title>Christmas Quest</title>
-  </head>
-  <body>
-    <main>
-      <!-- #game-intro is initially shown on the game start screen -->
-      <div id="game-intro">
-        <img src="./images/Game-logo.png" alt="" class="logo-img" />
-        <br />
-        <button id="start-button">START NOW</button>
-        <p>Play, explore and save Christmas!</p>
-       <img src="./images/christmas-quest-arrow-keys.gif" alt="" class="arrows-img" />
-          <h2> How to play </h2>
-          <p>⛄ Avoid obstacles.</p>
-          <p>❤️ Keep your lives and survive.</p>
-          <p>🎅 Complete levels to save Christmas!</p>
-      </div>
 
-       <div id="game-container">
-        <div class="container-block">
-            <div class="display-items">
-            <p>Score: <span id="score">0</span></p>
-            <p>Lives: <span id="lives">3</span></p>
-            </div>
-            <!-- #game-screen is initially hidden using CSS style display: none  -->
-            <div id="game-screen"></div>
+<head>
+  <!--
+Source - https://stackoverflow.com/a/35979942
+Posted by Nazren Naz, modified by community. See post 'Timeline' for change history
+Retrieved 2026-12-16, License - CC BY-SA 3.0
+-->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="./styles/style.css" />
+  <title>Christmas Quest</title>
+</head>
+
+<body>
+
+  </audio>
+  <main>
+    <!-- #game-intro is initially shown on the game start screen -->
+    <div id="game-intro">
+      <img src="./images/Game-logo.png" alt="" class="logo-img" />
+       <br /> <br /> <br />
+      <br />
+      <button id="start-button">PRESS TO START</button>
+       <br /> <br /> <br /> <br />
+      <p>how to play:</p>
+      
+      <h2> use arrow keys to move</h2>
+      <img src="./images/christmas-quest-arrow-keys.gif" alt="" class="arrows-img" />
+      <p>🍭 watch out of sweets and gifts!</p>
+      <p>❤️ keep your lives and survive!</p>
+      <p>🎅 the longer you run the higher you score!</p>
+    </div>
+
+    <div id="game-container">
+      <div class="container-block">
+        <div class="display-items">
+          <p>Score: <span id="score">0</span></p>
+          <p>Lives: <span id="lives">3</span></p>
         </div>
+        <!-- #game-screen is initially hidden using CSS style display: none  -->
+        <div id="game-screen"></div>
       </div>
+    </div>
 
-       <!-- #game-end is initially hidden using CSS style display: none  -->
-      <div id="Game-over">
-        <img src="./images/Game-logo.png" alt="" class="logo-img" />
-        <h1>Game Over</h1>
-        <p>you scored : <span id="final-score">0</span>
-         better luck next time </p>
-        <br />
-        <button id="restart-button">Try again!</button>
-      </div>
-    </main>
+    <!-- #game-end is initially hidden using CSS style display: none  -->
+    <div id="Game-over">
+      <img src="./images/gameover.png" alt="" class="logo-img" />
+      <h1>ho ho ho</h1>
+      <p>you scored : <span id="final-score">0</span>    <br />    <br />
+        better luck next time!</p>
+      <br />
+      <button id="restart-button">wanna try again?</button>
+    </div>
+  </main>
 
- <script type="text/javascript" src="js/game.js"></script>
-  <script type="text/javascript" src="js/script.js"></script>
-  <script type="text/javascript" src="js/santa.js"></script>
-  <script type="text/javascript" src="js/obstacle.js"></script>
-  </body>
+  <script type="text/javascript" src="./js/game.js"></script>
+  <script type="text/javascript" src="./js/script.js"></script>
+  <script type="text/javascript" src="./js/santa.js"></script>
+  <script type="text/javascript" src="./js/obstacle.js"></script>
+   <br /> <br /> <br />
+<audio id="background-music" autoplay loop>
+    <source src="./sound/xmas-quest-music.mp3" type="audio/mpeg" />
+</audio>
+</body>
+
 </html>

@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap');
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./PixelifySans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
 body {
   padding: 0;
   text-align: center;
@@ -71,9 +76,26 @@ main{
   }
 }
 
-#game-container,
+#game-container {
+    display: none;
+}
+
 #Game-over {
+      overflow: hidden;
   display: none;
+      font-family: 'Pixelify Sans', sans-serif;
+  color: #fff;
+  font-family:'Pixelify Sans', sans-serif;
+  background-image: url(../images/bg_img.gif);
+  margin: 0;
+  background-position: center;
+  background-size: cover;
+  min-height: 100vh;
+  text-align: center;
+  font-size: larger;
+  background-size: cover;     
+  min-height: 100vh;
+
 }
 
 .game-intro p {
@@ -95,13 +117,28 @@ body button {
    
   font-size: 30px;
   font-family:'Pixelify Sans', sans-serif;
-  background-color: #14213D;
+  background-color: #4d6db4;
   color: #fff;
   padding: 20px 40px;
   border: 0;
   box-shadow: 0;
   border-radius: 5px;
   margin-bottom: -15px;
-  
+ 
 }
 
+#game-intro,
+#Game-over {
+    width: 1000px;
+    height: 1000px;
+    min-height: 0;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+}
+
+#final-score {
+    color: red;
+    font-size: 40px;
+    font-weight: bold;
+}
