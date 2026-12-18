@@ -10,6 +10,7 @@ class Game {
         this.scoreDisplay = document.getElementById('score')
         this.livesDisplay = document.getElementById('lives')
         this.finalScoreDisplay = document.getElementById('final-score')
+        this.gameOverSound = new Audio("./sound/santa-ho-ho-ho.wav")
         this.santa = new Santa(
             this.gameScreen,
             200,
@@ -150,6 +151,7 @@ class Game {
         this.gameContainer.style.display = 'none'
         this.finalScoreDisplay.textContent = this.score
         this.gameEndScreen.style.display = 'block'
+        this.gameOverSound.play()
     }
 
 
