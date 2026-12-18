@@ -1,4 +1,6 @@
 window.onload = function () {
+  const music = document.getElementById("background-music")
+  music.volume = 0.3
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
 
