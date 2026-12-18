@@ -27,6 +27,8 @@ class Obstacle {
         src: './images/obstacle-gingerbread.gif',
         box: [22, 4, 70, 90]
       },
+      
+    
     ]
 
     const pickedImage = obstacleImgs[Math.floor(Math.random() * obstacleImgs.length)]
